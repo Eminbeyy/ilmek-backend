@@ -4,7 +4,7 @@ const BloodRequest = require('../models/BloodRequest');
 const nodemailer = require('nodemailer');
 
 // --- 1. YENİ KAN İSTEĞİ (KAYIT & OTP ÜRETİMİ) ---
-// Adres: POST http://localhost:3000/api/blood/add
+// Adres: POST https://ilmek-backend.onrender.com/api/blood/add
 router.post('/add', async (req, res) => {
     try {
         const { patientName, bloodType, hospital, phone } = req.body;
@@ -31,7 +31,7 @@ router.post('/add', async (req, res) => {
 });
 
 // --- 2. OTP DOĞRULAMA & YAYINA ALMA & MAİL BİLDİRİMİ ---
-// Adres: POST http://localhost:3000/api/blood/verify
+// Adres: POST https://ilmek-backend.onrender.com/api/blood/verify
 router.post('/verify', async (req, res) => {
     try {
         const { id, code } = req.body;
@@ -79,7 +79,7 @@ router.post('/verify', async (req, res) => {
 });
 
 // --- 3. AKTİF İLANLARI GETİR ---
-// Adres: GET http://localhost:3000/api/blood/active
+// Adres: GET https://ilmek-backend.onrender.com/api/blood/active
 router.get('/active', async (req, res) => {
     try {
         const data = await BloodRequest.find({ status: "active" }).sort({ date: -1 });
@@ -90,7 +90,7 @@ router.get('/active', async (req, res) => {
 });
 
 // --- 4. İHTİYAÇ KARŞILANDI (ÇÖZÜLDÜ) ---
-// Adres: PUT http://localhost:3000/api/blood/complete/:id
+// Adres: PUT https://ilmek-backend.onrender.com/api/blood/complete/:id
 router.put('/complete/:id', async (req, res) => {
     try {
         await BloodRequest.findByIdAndUpdate(req.params.id, { status: "completed" });

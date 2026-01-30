@@ -3,7 +3,7 @@ const router = express.Router();
 const Message = require('../models/Message');
 
 // --- 1. MESAJ GÖNDERME (rektorluk.html için) ---
-// Adres: POST http://localhost:3000/api/messages/send
+// Adres: POST https://ilmek-backend.onrender.com/api/messages/send
 router.post('/send', async (req, res) => {
     try {
         const { senderName, subject, content } = req.body;
@@ -23,7 +23,7 @@ router.post('/send', async (req, res) => {
 });
 
 // --- 2. TÜM MESAJLARI GETİR (admin.html için) ---
-// Adres: GET http://localhost:3000/api/messages/all
+// Adres: GET https://ilmek-backend.onrender.com/api/messages/all
 router.get('/all', async (req, res) => {
     try {
         // Not: Modelinde 'date' yoksa 'createdAt' ile değiştir.
@@ -36,7 +36,7 @@ router.get('/all', async (req, res) => {
 });
 
 // --- 3. ŞİKAYET SİLME (admin.html için) ---
-// Adres: DELETE http://localhost:3000/api/messages/delete/:id
+// Adres: DELETE https://ilmek-backend.onrender.com/api/messages/delete/:id
 router.delete('/delete/:id', async (req, res) => {
     try {
         const deletedMessage = await Message.findByIdAndDelete(req.params.id);
